@@ -1,0 +1,101 @@
+{
+ "items": {
+  "70:target-row-12@def:truncation": {
+   "reason": "the indicator appears at the linked definition with its event written out",
+   "row": 12
+  },
+  "70:A_i": {
+   "reason": "one of the deterministic unit vectors, as used in the proofs of this paper",
+   "row": 4
+  },
+  "70:\\xi_i": {
+   "reason": "one of the coordinate variables, as used in the proofs of this paper",
+   "row": 3
+  },
+  "70:b_i^2": {
+   "reason": "square of a test function, as used in the proofs of this paper",
+   "row": 8
+  },
+  "70:b_i^4": {
+   "reason": "fourth power of a test function, as used in the proofs of this paper",
+   "row": 8
+  },
+  "70:t^2": {
+   "reason": "square of the threshold, as used in the proofs of this paper",
+   "row": 10
+  },
+  "70:X^2": {
+   "reason": "square of X, as used in the proofs of this paper",
+   "row": 16
+  },
+  "70:u_i^2": {
+   "reason": "square of a retained part, as used in the proofs of this paper",
+   "row": 15
+  },
+  "70:L^2": {
+   "reason": "square of L, as used in the proofs of this paper",
+   "row": 17
+  },
+  "70:p_j": {
+   "reason": "a tail event probability, as used in the proofs of this paper",
+   "row": 14
+  },
+  "70:p^2": {
+   "reason": "square of the sum of the probabilities",
+   "row": 14
+  },
+  "70:E_j": {
+   "reason": "a tail event, as used in the proofs of this paper",
+   "row": 14
+  },
+  "70:T^2": {
+   "reason": "square of the threshold T, as used in the proofs of this paper",
+   "row": 11
+  },
+  "70:\\mathbbR^n": {
+   "reason": "the space containing the coordinate vectors, as used in the proofs of this paper",
+   "row": 18
+  },
+  "70:e_i": {
+   "reason": "a coordinate vector, as used in the proofs of this paper",
+   "row": 18
+  },
+  "70:e_j": {
+   "reason": "a coordinate vector, as used in the proofs of this paper",
+   "row": 18
+  },
+  "70:H^4": {
+   "reason": "fourth power of the norm of the Hilbert space",
+   "row": 4
+  },
+  "70:v_j": {
+   "reason": "variance of a test function, as used in the proofs of this paper",
+   "row": 23
+  },
+  "70:n^2": {
+   "reason": "square of the number of variables, as used in the proofs of this paper",
+   "row": 3
+  },
+  "70:c": {
+   "reason": "column specification of a probability array, not a symbol",
+   "row": 0
+  },
+  "70:i": {
+   "reason": "running index, as used in the proofs of this paper",
+   "row": 0
+  },
+  "70:j": {
+   "reason": "running index, as used in the proofs of this paper",
+   "row": 0
+  },
+  "70:r": {
+   "reason": "column specification of a probability array, not a symbol",
+   "row": 0
+  },
+  "70:k": {
+   "reason": "column specification or running index, not a notation of this paper",
+   "row": 0
+  }
+ },
+ "source": "956492adc8dc70a335a659b42bae1cb7ca929fbd213fc0d10dd400e71b90c559"
+}

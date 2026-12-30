@@ -1,0 +1,795 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[A truncation bound for pairwise independent sums]{A sharp truncation bound for sums of pairwise independent random variables}
+
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $F=\sum_i A_i h_i$, where the $A_i$ are unit vectors in a real
+Hilbert space and the $h_i$ are integrable centred functions of
+pairwise independent coordinates. Suppose that every bounded centred
+choice of the coordinate functions satisfies a fourth-moment inequality
+with coefficient $D$ on the sum of the variances and coefficient $C_0$
+on the square root of the sum of the fourth moments. We give a common
+threshold $T=16(D+8C_0+3)\mathbb E\|F\|$ at which the sum of the first
+norms of the centred tails is at most $8\mathbb E\|F\|/3$. The retained
+sum has second and fourth norms bounded by absolute constants times
+$(D+C_0)\mathbb E\|F\|$ and $(D+C_0)^{3/2}\mathbb E\|F\|$,
+respectively. A family of ternary random variables shows that the
+powers of the coefficients in all three estimates are optimal.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+For independent centred scalar random variables, the first norm of
+their sum can be estimated by decomposing each variable into two
+parts, summing the first norms of one part and taking the square root
+of the sum of the second moments of the other. This is an endpoint
+case of the Johnson--Schechtman inequalities \cite{JS}. See
+\cite[Corollary 3.2]{R1} for the comparison on a product space,
+including the centring of the summands, and
+\cite[Theorem 1.1]{R2} for the formulation on a product of circles.
+These product-space comparisons require mutually independent
+coordinates. Pairwise independence alone does not satisfy that
+hypothesis. For moments of order between one and two see also von Bahr and
+Esseen \cite{BE}; for independent summands, Hitczenko and
+Montgomery-Smith \cite{HM} estimate the size of a sum from the
+individual variables.
+
+Pairwise independence preserves the second-moment identity for
+centred summands. It permits much larger fourth moments.
+Pairwise independence is enough for the strong law of large numbers for
+identically distributed integrable variables, by the truncation argument of
+Etemadi \cite{E}, but not for the central limit theorem: Janson \cite{J}
+constructs pairwise independent sequences for which it fails. Tail bounds
+under limited independence are given by Schmidt, Siegel and Srinivasan \cite{SSS}.
+Pass and Spektor \cite[Theorem 3.1]{PS} determine the sharp growth
+of the Khintchine constant for pairwise independent Rademacher
+variables in even dimension. Molkaraie \cite[(44)--(46)]{Mo}
+gives a construction of pairwise independent continuous uniform
+variables for which the fourth moment of the standardised sum
+diverges. Chen and Sung \cite[Corollary 2.2]{CS} use truncation
+and a higher-moment inequality to obtain upper moment estimates
+for four-wise independent scalar variables in the range $1<p<4$.
+Their estimates give upper bounds for moments of the sum.
+Here we seek to control the centred tails and the retained sum
+in terms of the first norm of the original sum.
+
+The product-space comparisons above use mutual independence, and the upper
+moment estimates bound the sum by quantities attached to the summands, not the
+summands by the sum. Under pairwise independence alone, the multiplicity
+estimate~\eqref{eq:multiplicity} supplies the control of the tails and the
+fourth-moment hypothesis supplies the common threshold.
+
+We consider a converse estimate at the first moment. We assume a
+fourth-moment bound on bounded centred coordinate functions and
+ask how much of an integrable sum can be retained at a common
+threshold. The size of the threshold and the bounds on the
+retained sum will depend on the constants in the fourth-moment
+inequality. The bound on the sum of the first norms of the tails
+will be absolute.
+
+\begin{definition}\label{def:setting}
+Let $(\Omega,\mathcal F,\mathbb P)$ be a probability space,
+let $\xi_1,\ldots,\xi_n$ be pairwise independent random variables,
+and let $A_1,\ldots,A_n$ be deterministic unit vectors in a real
+Hilbert space $H$. For an $H$-valued random variable $Y$ put
+\[
+ \|Y\|_p=(\mathbb E\|Y\|_H^p)^{1/p},
+ \qquad 1\le p<\infty.
+\]
+We write $\|Y\|_\infty$ for the essential supremum of $\|Y\|_H$.
+The same notation is used for scalar random variables, with
+absolute value in place of the Hilbert norm.
+Let $h_i=h_i(\xi_i)$ be integrable real random variables with
+$\mathbb Eh_i=0$, and put
+\[
+ F=\sum_{i=1}^n A_i h_i,\qquad V=\|F\|_1.
+\]
+\end{definition}
+
+\begin{definition}\label{def:moment}
+For finite $D,C_0\ge1$ the fourth-moment hypothesis is
+\begin{equation}\label{eq:moment}
+ \left\|\sum_{i=1}^n A_i b_i\right\|_4^2
+ \le D\sum_{i=1}^n\mathbb Eb_i^2
+   +C_0\left(\sum_{i=1}^n\mathbb Eb_i^4\right)^{1/2}
+\end{equation}
+for every collection of bounded real functions $b_i=b_i(\xi_i)$
+with $\mathbb Eb_i=0$. \phantomsection\label{def:constants}Put $M=D+8C_0+3$.
+\end{definition}
+
+\begin{definition}\label{def:truncation}
+For $t\ge0$ let
+\[
+ r_i(t)=h_i\mathbf1_{\{|h_i|>t\}}
+           -\mathbb E[h_i\mathbf1_{\{|h_i|>t\}}],
+ \qquad
+ G_t=\sum_{i=1}^n A_i(h_i-r_i(t)).
+\]
+Thus $G_t$ is the sum of the centred parts of the variables
+$h_i\mathbf1_{\{|h_i|\le t\}}$ with their original directions.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Under the hypotheses of Definitions
+\ref{def:setting} and \ref{def:moment}, take
+\begin{equation}\label{eq:threshold}
+ T=16MV.
+\end{equation}
+\leavevmode\phantomsection\label{def:retained}For the retained sum $G_T$ at this threshold we have
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ \sum_{i=1}^n\|r_i(T)\|_1&\le \frac83V,
+ &\qquad \|G_T\|_1&\le\frac{11}3V,\\
+ \|G_T\|_2&\le4MV,
+ &\qquad \|G_T\|_4&\le4M^{3/2}V.
+ \end{aligned}
+\end{equation}
+The constants are independent of $n$ and of the dimension of $H$.
+\end{theorem}
+
+In particular, for fixed $C_0$ the threshold is bounded by a
+constant times $DV$. The powers $1,1,3/2$ in the estimates for
+the threshold, the second norm and the fourth norm are sharp
+under an absolute bound on the sum of the first norms of the
+tails (Theorem~\ref{thm:sharp}).
+
+The proof first treats all thresholds at which a clipped second
+moment is sufficiently small. The estimate on the tails at such
+thresholds uses only pairwise independence. We then apply
+\eqref{eq:moment} to show that the prescribed threshold
+\eqref{eq:threshold} belongs to this range.
+
+\section{The first moments of the tails}\label{sec:tails}
+
+\begin{definition}\label{def:clipping}
+For $t>0$ put
+\[
+ \Phi(t)=\sum_{i=1}^n
+       \mathbb E\min\left(\frac{h_i^2}{t^2},1\right).
+\]
+For a fixed $t$ write
+\[
+ \begin{aligned}
+ E_i&=\{|h_i|>t\},\qquad
+ p_i=\mathbb P(E_i),\qquad p=\sum_i p_i,\\
+ u_i&=h_i\mathbf1_{E_i^c},\qquad
+ w_i=h_i\mathbf1_{E_i},\qquad B=\sum_i\mathbb E|w_i|,\\
+ U&=\sum_i A_i u_i,\qquad W=\sum_i A_i w_i,\qquad
+ X=\|G_t\|_2.
+ \end{aligned}
+\]
+Here $p$ is the expected number of tails and $B$ is the sum of
+their uncentred first moments.
+\end{definition}
+
+We have $F=U+W$, $G_t=U-\mathbb EU$, and
+\begin{equation}\label{eq:means}
+ \sum_i|\mathbb Eu_i|
+ =\sum_i|\mathbb Ew_i|\le B,\qquad
+ \|\mathbb EU\|_H\le B.
+\end{equation}
+By pairwise independence the cross terms in the second moment
+of $G_t$ vanish. The unit lengths of the $A_i$ give
+\begin{equation}\label{eq:variance}
+ X^2=\sum_i\mathbb Eu_i^2-\sum_i(\mathbb Eu_i)^2.
+\end{equation}
+Also,
+\begin{equation}\label{eq:clippedidentity}
+ t^2\Phi(t)=\sum_i\mathbb Eu_i^2+pt^2,\qquad pt\le B.
+\end{equation}
+
+\begin{definition}\label{def:count}
+Let $N=\sum_i\mathbf1_{E_i}$ be the number of tails and
+let $L=(N-1)_+=\max(N-1,0)$.
+\end{definition}
+
+\begin{lemma}\label{lem:multiplicity}
+For every $t>0$,
+\begin{equation}\label{eq:multiplicity}
+ (1-2p)B\le V+pX.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Pairwise independence and the centring of the $h_i$ give
+$\mathbb E[F\mid\xi_i]=A_i h_i$. Conditional Jensen's inequality
+therefore gives
+\[
+ \mathbb E|w_i|
+ \le\mathbb E[\mathbf1_{E_i}\|F\|_H].
+\]
+Summing and using $N\le1+L$, we obtain
+\begin{equation}\label{eq:weighted}
+ B\le V+\mathbb E[L\|F\|_H].
+\end{equation}
+Since $L^2\le N(N-1)$, we have
+\[
+ \mathbb EL^2
+ \le\mathbb E[N(N-1)]
+ =\sum_{i\ne j}p_ip_j\le p^2.
+\]
+By Cauchy--Schwarz and \eqref{eq:means},
+\[
+ \mathbb E[L\|U\|_H]
+ \le p\|U\|_2\le p(X+B).
+\]
+
+On $E_i$ we have $L=\sum_{j\ne i}\mathbf1_{E_j}$.
+Since $w_i$ vanishes outside $E_i$, pairwise independence gives
+\[
+ \begin{aligned}
+ \mathbb E[L\|W\|_H]
+ &\le\sum_i\sum_{j\ne i}
+          \mathbb E[|w_i|\mathbf1_{E_j}]\\
+ &=\sum_i\mathbb E|w_i|\sum_{j\ne i}p_j
+ \le pB.
+ \end{aligned}
+\]
+This estimate requires only the first moments of the $w_i$.
+Substitution in \eqref{eq:weighted} proves
+\eqref{eq:multiplicity}.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+If $\Phi(t)\le1/16$, then
+\begin{equation}\label{eq:first}
+ B\le\frac43V,\qquad
+ \sum_i\|r_i(t)\|_1\le\frac83V,\qquad
+ \|G_t\|_1\le\frac{11}3V.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equations \eqref{eq:variance} and \eqref{eq:clippedidentity}
+give
+\[
+ 0\le p\le\frac1{16},\qquad
+ X\le t\sqrt{\frac1{16}-p}.
+\]
+Since $pt\le B$, Lemma~\ref{lem:multiplicity} implies
+\[
+ \left(1-2p-\sqrt{\frac1{16}-p}\right)B\le V.
+\]
+For $0\le p\le1/16$,
+\[
+ \sqrt{\frac1{16}-p}\le\frac14-2p.
+\]
+Indeed, the right side is positive and its square is
+$1/16-p+4p^2$. Thus $3B/4\le V$.
+
+Centring the tails gives
+$\sum_i\|r_i(t)\|_1\le2B$. The triangle inequality gives
+$\|G_t\|_1\le V+2B$. These are the remaining assertions.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{lemma}\label{lem:fourth}
+Under \eqref{eq:moment}, for every $t>0$,
+\begin{equation}\label{eq:fourth}
+ \|G_t\|_4^2\le DX^2+2C_0tX.
+\end{equation}
+If $\Phi(t)\le1/16$, then
+\begin{equation}\label{eq:second}
+ X^2\le(D+8C_0)Vt.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $b_i=u_i-\mathbb Eu_i$. These functions are centred and
+bounded by $2t$ in absolute value. By \eqref{eq:variance},
+\[
+ \sum_i\mathbb Eb_i^2=X^2,\qquad
+ \sum_i\mathbb Eb_i^4\le4t^2X^2.
+\]
+Hypothesis \eqref{eq:moment} gives \eqref{eq:fourth}.
+
+If $\Phi(t)\le1/16$, Lemma~\ref{lem:small} and interpolation
+between the first and fourth norms give
+\[
+ X^3\le\|G_t\|_1\|G_t\|_4^2
+ \le4V(DX^2+2C_0tX).
+\]
+For $X>0$ divide by $X$ and use $X\le t/4$ to obtain
+\eqref{eq:second}. For $X=0$ the inequality holds directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $V=0$, then $F=0$ almost surely. The identities
+$\mathbb E[F\mid\xi_i]=A_i h_i$ imply that every $h_i$ vanishes
+almost surely, and the result follows with $T=0$.
+
+Suppose $V>0$. By bounded convergence $\Phi$ is continuous on
+$(0,\infty)$ and tends to zero at infinity. We first bound
+every positive solution of $\Phi(t)=1/16$.
+
+For such a solution, \eqref{eq:variance} and
+\eqref{eq:clippedidentity} give
+\[
+ \frac{t^2}{16}=X^2+\sum_i(\mathbb Eu_i)^2+pt^2.
+\]
+Since $|u_i|\le t$, \eqref{eq:means} gives
+\[
+ \sum_i(\mathbb Eu_i)^2
+ \le t\sum_i|\mathbb Eu_i|\le tB.
+\]
+We also have $pt^2\le tB$. Lemmas~\ref{lem:small}
+and \ref{lem:fourth} now give
+\[
+ \frac{t^2}{16}
+ \le X^2+2tB
+ \le\left(D+8C_0+\frac83\right)Vt.
+\]
+It follows that
+\begin{equation}\label{eq:root}
+ t\le16\left(D+8C_0+\frac83\right)V.
+\end{equation}
+
+For $T$ given by \eqref{eq:threshold}, if $\Phi(T)>1/16$,
+continuity and the limit at infinity would give a solution
+$t>T$ of $\Phi(t)=1/16$, contradicting \eqref{eq:root}.
+Hence $\Phi(T)\le1/16$.
+
+Lemma~\ref{lem:small} proves the first two inequalities in
+\eqref{eq:bounds}. By \eqref{eq:variance} and
+\eqref{eq:clippedidentity}, $\|G_T\|_2\le T/4=4MV$.
+Finally \eqref{eq:fourth} gives
+\[
+ \|G_T\|_4^2
+ \le\left(\frac D{16}+\frac{C_0}2\right)T^2
+ \le\frac M{16}T^2
+ =16M^3V^2.
+\]
+This proves the last assertion.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+The proof uses \eqref{eq:moment} only for the bounded centred
+functions
+\[
+ h_i\mathbf1_{\{|h_i|\le t\}}
+ -\mathbb E[h_i\mathbf1_{\{|h_i|\le t\}}].
+\]
+It is enough to assume \eqref{eq:moment} for these functions at
+every $t>0$. In particular, an application of the theorem to a
+restricted class of coordinate functions must allow these
+centred truncations or establish the inequality for them
+separately.
+\end{remark}
+
+\section{A ternary example and sharpness}\label{sec:sharp}
+
+\begin{definition}\label{def:ternary}
+For $n\ge3$ let $e_1,\ldots,e_n$ be the coordinate vectors in
+$\mathbb R^n$ and let $\mathbf1=(1,\ldots,1)$.
+Define a random vector $Z=(Z_1,\ldots,Z_n)$ with coordinates $Z_i$ by the following probabilities:
+\[
+ \begin{array}{c|c}
+ \text{value}&\text{probability of each value}\\ \hline
+ e_i-e_j,\ i\ne j&1/n^2\\
+ \mathbf1,\ -\mathbf1&1/n^2\\
+ 0&(n-2)/n^2
+ \end{array}
+\]
+The probabilities sum to one.
+\end{definition}
+
+\begin{lemma}\label{lem:ternary}
+The coordinates of $Z$ are pairwise independent and centred.
+For $\xi_i=Z_i$ and arbitrary deterministic unit directions,
+\eqref{eq:moment} holds with $D=n$ and $C_0=1$.
+For $n\ge4$ it also holds with $D=1$ and $C_0=3n$.
+\end{lemma}
+
+\begin{proof}
+For distinct $i,j$, the matrix of probabilities of
+$(Z_i,Z_j)$, with the rows and columns ordered as $-1,0,1$, is
+\[
+ \frac1{n^2}
+ \begin{pmatrix}
+ 1&n-2&1\\
+ n-2&(n-2)^2&n-2\\
+ 1&n-2&1
+ \end{pmatrix}.
+\]
+Indeed, the two equal nonzero sign pairs come from the constant
+vectors, and the two opposite sign pairs come from
+$e_i-e_j$ and $e_j-e_i$. Each coordinate has probabilities
+$1/n,1-2/n,1/n$, which determine the remaining entries.
+The displayed matrix is the product of the marginals.
+
+\leavevmode\phantomsection\label{def:sumY}Let $b_i=b_i(Z_i)$ be any centred functions and put
+$Y=\sum_i A_i b_i$. Every atom of the law of $Z$ has
+probability at least $n^{-2}$. Hence
+\[
+ \|Y\|_\infty\le n\|Y\|_2,\qquad
+ \|Y\|_4^2\le\|Y\|_\infty\|Y\|_2
+ \le n\sum_i\mathbb Eb_i^2,
+\]
+where the last step uses pairwise independence. This proves the
+first assertion about \eqref{eq:moment}.
+
+For the second, \phantomsection\label{def:active}put $J_i=\{Z_i\ne0\}$ and $a=2/n$.
+The function $b_i$ is constant on $J_i^c$. Centring gives
+\[
+ (1-a)b_i(0)=-\mathbb E[b_i\mathbf1_{J_i}].
+\]
+Consequently
+\[
+ \begin{aligned}
+ \mathbb Eb_i^2
+ &=\mathbb E[b_i^2\mathbf1_{J_i}]
+   +\frac{(\mathbb E[b_i\mathbf1_{J_i}])^2}{1-a}\\
+ &\le\frac1{1-a}\mathbb E[b_i^2\mathbf1_{J_i}].
+ \end{aligned}
+\]
+For $n\ge4$ we have $1/(1-a)\le2$. By Cauchy--Schwarz
+over the disjoint union of the coordinate spaces,
+\[
+ \sum_i\mathbb Eb_i^2
+ \le2\left(\sum_i\mathbb P(J_i)\right)^{1/2}
+       \left(\sum_i\mathbb Eb_i^4\right)^{1/2}
+ =2\sqrt2\left(\sum_i\mathbb Eb_i^4\right)^{1/2}.
+\]
+Combining this with the preceding estimate for $\|Y\|_4^2$
+proves \eqref{eq:moment} with $D=1$ and $C_0=3n$.
+\end{proof}
+
+\begin{theorem}\label{thm:sharp}
+Fix $0\le K<\infty$. For every integer $n\ge4$ with $n>K$,
+there are pairwise independent centred scalar variables satisfying
+\eqref{eq:moment} with $D=n$, $C_0=1$, for which every common
+threshold $t\ge0$ satisfying
+\[
+ \sum_i\|r_i(t)\|_1\le KV
+\]
+obeys
+\begin{equation}\label{eq:lower}
+ \frac tV\ge\frac n2,\qquad
+ \frac{\|G_t\|_2}V=\frac n{\sqrt2},\qquad
+ \frac{\|G_t\|_4}V=\frac{n^{3/2}}{2^{3/4}}.
+\end{equation}
+The same examples satisfy \eqref{eq:moment} with $D=1$,
+$C_0=3n$.
+\end{theorem}
+
+\begin{proof}
+Take $h_i=Z_i$ from Definition~\ref{def:ternary} and $A_i=1$
+in the real line. Lemma~\ref{lem:ternary} gives both choices
+of coefficients in \eqref{eq:moment}.
+
+The sum $F$ vanishes on all the vectors $e_i-e_j$ and at zero.
+It takes the values $n$ and $-n$ with probability $1/n^2$
+each. Therefore
+\[
+ V=\frac2n,\qquad
+ \mathbb EF^2=2,\qquad
+ \mathbb EF^4=2n^2.
+\]
+If $0\le t<1$, then $r_i(t)=Z_i$ for all $i$, so that
+\[
+ \sum_i\|r_i(t)\|_1=2=nV>KV.
+\]
+Thus $t\ge1$ and $G_t=F$, proving \eqref{eq:lower}.
+\end{proof}
+
+For fixed $C_0=1$, Theorem~\ref{thm:sharp} excludes every
+smaller power of $D$ in the three estimates, even if their
+numerical constants are allowed to depend on $K$. For an
+absolute tail constant $K$, the second choice of coefficients
+likewise excludes smaller powers of $C_0$ with $D=1$.
+In particular the orders in $D+C_0$ in
+Theorem~\ref{thm:main} are optimal.
+
+The growth of $D$ for fixed $C_0$ can also be seen by inserting
+$b_i=Z_i$ and $A_i=1$ into \eqref{eq:moment}, which gives
+\[
+ \sqrt2\,n\le2D+\sqrt2\,C_0.
+\]
+Pairwise independence alone therefore gives no choice of both
+coefficients independent of the number of coordinates.
+
+\begin{example}\label{ex:three}
+For $n=3$ the law consists of the six oriented differences,
+the two constant sign vectors and zero, with equal probabilities.
+Each coordinate pair is uniform on $\{-1,0,1\}^2$.
+The sum has first absolute moment $2/3$, second moment $2$
+and fourth moment $18$. The sum of the first norms of the tails
+is $2$ for $0\le t<1$ and zero for $t\ge1$.
+\end{example}
+
+\section{Four-wise independent coordinates}\label{sec:application}
+
+\begin{definition}\label{def:fourwise}
+The coordinates are four-wise independent if every subfamily
+of at most four distinct coordinates is independent.
+\end{definition}
+
+\begin{corollary}\label{cor:fourwise}
+For four-wise independent coordinates the conclusion of
+Theorem~\ref{thm:main} holds with $D=\sqrt3$ and $C_0=1$.
+\end{corollary}
+
+\begin{proof}
+\phantomsection\label{def:innerproducts}For bounded centred coordinate functions $b_i$, write
+$v_i=\mathbb Eb_i^2$ and $c_{ij}=\langle A_i,A_j\rangle_H$.
+Expansion of the square of
+\[
+ \left\|\sum_i A_i b_i\right\|_H^2
+ =\sum_i b_i^2+2\sum_{i<j}c_{ij}b_i b_j
+\]
+shows that every term containing an index appearing exactly
+once has expectation zero. Indeed, each such term contains at
+most four distinct coordinates, and the variable appearing
+once has mean zero. It follows that
+\[
+ \begin{aligned}
+ \mathbb E\left\|\sum_i A_i b_i\right\|_H^4
+ &=\sum_i\mathbb Eb_i^4+
+     \sum_{i<j}(2+4c_{ij}^2)v_iv_j\\
+ &\le\sum_i\mathbb Eb_i^4+
+     3\left(\sum_i v_i\right)^2.
+ \end{aligned}
+\]
+Taking square roots proves \eqref{eq:moment} with the stated
+coefficients. The result follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+For orthogonal unit directions the same expansion of the
+squared Hilbert norm reduces to $\sum_i b_i^2$ pointwise.
+Pairwise independence then gives
+\[
+ \mathbb E\left\|\sum_i A_i b_i\right\|_H^4
+ =\sum_i\mathbb Eb_i^4+2\sum_{i<j}v_iv_j
+ \le\sum_i\mathbb Eb_i^4+\left(\sum_i v_i\right)^2.
+\]
+Thus $D=C_0=1$ suffices in this case.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+Theorem~\ref{thm:sharp} shows that the powers of $D$ in the bounds for the
+threshold, the second norm and the fourth norm cannot be improved under an
+absolute bound on the total tail norm. The numerical constants in
+Theorem~\ref{thm:main} have not been optimised. It would be of interest to
+find the smallest constants for which its conclusions hold.
+
+The ternary variables behind Theorem~\ref{thm:sharp} are pairwise but not
+three-wise independent, and Corollary~\ref{cor:fourwise} gives the conclusion
+with $D=\sqrt3$ for four-wise independent coordinates. We have not determined
+what three-wise independence alone implies: can the threshold then be chosen
+of size at most a constant multiple of $V$, with the total tail norm also at most a
+constant multiple of $V$, with constants independent of $n$?
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+Many OpenAI Codex agents and Anthropic Claude agents worked on this project.
+
+\section*{Code and data availability}
+The accompanying program \texttt{check.py} uses Python~3 and its standard library. It generates its inputs internally. It enumerates 6561 centered ternary choices, 125 rare-event coefficient choices and 72 mixed retention choices. The file \texttt{output.txt} records the output of the finite checks. The program and its output are at \url{https://github.com/yspennstate/truncation-bound-pairwise-independent-sums}. The research method is documented in the Math Brain repository at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The checks reported here ran on an AWS computer.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\section*{\large Declaration of generative AI use}
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort reconstructed the arguments from earlier mathematical notes and checked the hypotheses. Independent Codex agents examined the proofs and checked examples. Codex drafted the manuscript and wrote the Python programs for the finite tests. The tests used explicit finite examples and ran with assertions enabled. The numerical evidence is limited to the cases computed. No formal proof assistant was used in these checks. The research program used the Math Brain framework to retain the arguments, numerical evidence and review records. Claude Sonnet 5.6 (Anthropic) then added the comparison with earlier work in the introduction and the section on open problems, checked the bibliographic data of the added references against Crossref, and made small corrections to the statements of conventions and to the declarations. A second Claude Sonnet 5.6 agent, separate from the writer, checked the proofs and suggested questions for that section. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{BE}
+B. von Bahr and C.-G. Esseen,
+\emph{Inequalities for the $r$th absolute moment of a sum of random variables, $1\le r\le 2$},
+Ann. Math. Statist. \textbf{36} (1965), no.~1, 299--303,
+\href{https://doi.org/10.1214/aoms/1177700291}{doi:10.1214/aoms/1177700291}.
+
+\bibitem{CS}
+P. Chen and S. H. Sung,
+\emph{Rosenthal type inequalities for random variables},
+J. Math. Inequal. \textbf{14} (2020), no.~2, 305--318,
+\href{https://doi.org/10.7153/jmi-2020-14-20}
+{doi:10.7153/jmi-2020-14-20}.
+
+\bibitem{E}
+N. Etemadi,
+\emph{An elementary proof of the strong law of large numbers},
+Z. Wahrsch. Verw. Gebiete \textbf{55} (1981), no.~1, 119--122,
+\href{https://doi.org/10.1007/bf01013465}{doi:10.1007/bf01013465}.
+
+\bibitem{HM}
+P. Hitczenko and S. Montgomery-Smith,
+\emph{Measuring the magnitude of sums of independent random variables},
+Ann. Probab. \textbf{29} (2001), no.~1, 447--466,
+\href{https://doi.org/10.1214/aop/1008956339}{doi:10.1214/aop/1008956339}.
+
+\bibitem{J}
+S. Janson,
+\emph{Some pairwise independent sequences for which the central limit theorem fails},
+Stochastics \textbf{23} (1988), no.~4, 439--448,
+\href{https://doi.org/10.1080/17442508808833503}{doi:10.1080/17442508808833503}.
+
+\bibitem{JS}
+W. B. Johnson and G. Schechtman,
+\emph{Sums of independent random variables in rearrangement
+invariant function spaces},
+Ann. Probab. \textbf{17} (1989), no.~2, 789--808,
+\href{https://doi.org/10.1214/aop/1176991427}
+{doi:10.1214/aop/1176991427}.
+
+\bibitem{Mo}
+M. Molkaraie,
+\emph{On the moments of sums of pairwise independent continuous
+random variables},
+preprint, 2026,
+\href{https://arxiv.org/abs/2612.31677}{arXiv:2612.31677}.
+
+\bibitem{PS}
+B. Pass and S. Spektor,
+\emph{On Khintchine type inequalities for $k$-wise independent
+Rademacher random variables},
+Statist. Probab. Lett. \textbf{132} (2018), 35--39,
+\href{https://doi.org/10.1016/j.spl.2017.09.002}
+{doi:10.1016/j.spl.2017.09.002}.
+See also
+\href{https://arxiv.org/abs/1708.08775}{arXiv:1708.08775}.
+
+\bibitem{R1}
+M. Rzeszut,
+\emph{Weighted and multivariate Johnson--Schechtman inequalities
+with application to interpolation theory},
+preprint, 2019,
+\href{https://arxiv.org/abs/1906.01448}{arXiv:1906.01448}.
+
+\bibitem{R2}
+M. Rzeszut,
+\emph{Disjointification inequalities for Hoeffding subspaces of
+$H^1$ on an infinite polydisc},
+preprint, 2025,
+\href{https://arxiv.org/abs/2509.07624}{arXiv:2509.07624}.
+
+
+\bibitem{SSS}
+J. P. Schmidt, A. Siegel and A. Srinivasan,
+\emph{Chernoff--Hoeffding bounds for applications with limited independence},
+SIAM J. Discrete Math. \textbf{8} (1995), no.~2, 223--250,
+\href{https://doi.org/10.1137/s089548019223872x}{doi:10.1137/s089548019223872x}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+The section numbers and page numbers link to the sections and
+the passages where the symbols are introduced.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{@{}p{.235\linewidth}p{.47\linewidth}rr@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+$\Omega,\mathcal F,\mathbb P$
+& Probability space
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$\mathbb E$
+& Expectation under $\mathbb P$
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$n,\xi_1,\ldots,\xi_n$
+& Number of variables and coordinate family
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$H,A_1,\ldots,A_n$
+& Hilbert space and unit vectors
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$h_i$
+& Centred function of $\xi_i$
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$\|\cdot\|_p,F,V$
+& $L^p$ norm with exponent $1\le p<\infty$, original sum and $\|F\|_1$
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$\|\cdot\|_\infty$
+& Essential supremum of the norm in $H$
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:setting]{\pageref*{def:setting}}}\\
+$b_i,D,C_0$
+& Bounded centred test functions and moment coefficients
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:moment]{\pageref*{def:moment}}}\\
+$M$
+& Combined coefficient $D+8C_0+3$
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:constants]{\pageref*{def:constants}}}\\
+$t,r_i(t),G_t$
+& Threshold, centred tails and retained sum
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:truncation]{\pageref*{def:truncation}}}\\
+$T,G_T$
+& Threshold $16MV$ and retained sum
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:retained]{\pageref*{def:retained}}}\\
+$\mathbf1_{E}$
+& Indicator of the event $E$ (not the vector of ones $\mathbf1$)
+& \mbox{\hyperref[sec:introduction]{\ref*{sec:introduction}}}
+& \mbox{\hyperref[def:truncation]{\pageref*{def:truncation}}}\\
+$\Phi(t)$
+& Sum of normalised clipped second moments
+& \mbox{\hyperref[sec:tails]{\ref*{sec:tails}}}
+& \mbox{\hyperref[def:clipping]{\pageref*{def:clipping}}}\\
+$E_i,p_i,p$
+& Tail events, their probabilities and the sum $p$ of the probabilities (not the norm exponent)
+& \mbox{\hyperref[sec:tails]{\ref*{sec:tails}}}
+& \mbox{\hyperref[def:clipping]{\pageref*{def:clipping}}}\\
+$u_i,w_i,B$
+& Retained parts, tails before centring and total absolute tail mass
+& \mbox{\hyperref[sec:tails]{\ref*{sec:tails}}}
+& \mbox{\hyperref[def:clipping]{\pageref*{def:clipping}}}\\
+$U,W,X$
+& Uncentred sums of the two parts and $\|G_t\|_2$
+& \mbox{\hyperref[sec:tails]{\ref*{sec:tails}}}
+& \mbox{\hyperref[def:clipping]{\pageref*{def:clipping}}}\\
+$N,L$
+& Number of tails and $(N-1)_+$
+& \mbox{\hyperref[sec:tails]{\ref*{sec:tails}}}
+& \mbox{\hyperref[def:count]{\pageref*{def:count}}}\\
+$e_1,\ldots,e_n,\mathbf1$
+& Coordinate vectors in $\mathbb R^n$ and the vector of ones
+& \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}}
+& \mbox{\hyperref[def:ternary]{\pageref*{def:ternary}}}\\
+$Z,Z_i$
+& Ternary vector and its coordinates
+& \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}}
+& \mbox{\hyperref[def:ternary]{\pageref*{def:ternary}}}\\
+$Y$
+& Centred test sum $\sum_i A_i b_i$
+& \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}}
+& \mbox{\hyperref[def:sumY]{\pageref*{def:sumY}}}\\
+$J_i,a$
+& Event that $Z_i$ is nonzero, and its probability $2/n$
+& \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}}
+& \mbox{\hyperref[def:active]{\pageref*{def:active}}}\\
+$K$
+& Multiplier in the bound on the total tail norm
+& \mbox{\hyperref[sec:sharp]{\ref*{sec:sharp}}}
+& \mbox{\hyperref[thm:sharp]{\pageref*{thm:sharp}}}\\
+$v_i,c_{ij}$
+& Variance of $b_i$ and inner product of $A_i$ with $A_j$
+& \mbox{\hyperref[sec:application]{\ref*{sec:application}}}
+& \mbox{\hyperref[def:innerproducts]{\pageref*{def:innerproducts}}}\\
+\bottomrule
+\end{longtable}
+\endgroup
+\end{document}

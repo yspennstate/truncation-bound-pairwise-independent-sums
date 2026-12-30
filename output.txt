@@ -1,0 +1,8 @@
+exit 0
+--- stdout
+Centered ternary function choices 6561
+Rare-event coefficient choices 125
+Mixed retention choices 72
+Explicit threshold and moment checks passed
+
+--- stderr
